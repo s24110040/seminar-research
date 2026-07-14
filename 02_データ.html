@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; データ – 豊島区空家問題に関する研究</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./03_分析手法.html" rel="next">
+<link href="./01_研究概要.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7d6722f26c9eca90c1a43cf756b6898c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_データ.html">第2章　データ</a></li><li class="breadcrumb-item"><a href="./02_データ.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">データ</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">豊島区空家問題に関する研究</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">目次</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">第1章　研究概要</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_研究概要.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">研究概要</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">第2章　データ</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_データ.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">データ</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">第3章　分析手法</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_分析手法.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">分析手法</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">第4章　結果と考察</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_結果と考察.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">結果と考察</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">第5章　まとめ</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_まとめ.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">まとめ</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul class="collapse">
+  <li><a href="#データの出典" id="toc-データの出典" class="nav-link active" data-scroll-target="#データの出典"><span class="header-section-number">3.1</span> データの出典</a></li>
+  <li><a href="#使用ファイル" id="toc-使用ファイル" class="nav-link" data-scroll-target="#使用ファイル"><span class="header-section-number">3.2</span> 使用ファイル</a></li>
+  <li><a href="#データの分析単位" id="toc-データの分析単位" class="nav-link" data-scroll-target="#データの分析単位"><span class="header-section-number">3.3</span> データの分析単位</a></li>
+  <li><a href="#前処理" id="toc-前処理" class="nav-link" data-scroll-target="#前処理"><span class="header-section-number">3.4</span> 前処理</a></li>
+  <li><a href="#豊島区の基礎データ" id="toc-豊島区の基礎データ" class="nav-link" data-scroll-target="#豊島区の基礎データ"><span class="header-section-number">3.5</span> 豊島区の基礎データ</a></li>
+  <li><a href="#東京23区の基本統計量" id="toc-東京23区の基本統計量" class="nav-link" data-scroll-target="#東京23区の基本統計量"><span class="header-section-number">3.6</span> 東京23区の基本統計量</a></li>
+  <li><a href="#データの制約" id="toc-データの制約" class="nav-link" data-scroll-target="#データの制約"><span class="header-section-number">3.7</span> データの制約</a></li>
+  <li><a href="#データ読み込みと分析データの作成" id="toc-データ読み込みと分析データの作成" class="nav-link" data-scroll-target="#データ読み込みと分析データの作成"><span class="header-section-number">3.8</span> データ読み込みと分析データの作成</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_データ.html">第2章　データ</a></li><li class="breadcrumb-item"><a href="./02_データ.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">データ</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">データ</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="データの出典" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="データの出典"><span class="header-section-number">3.1</span> データの出典</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>データ</th>
+<th>出典</th>
+<th style="text-align: right;">対象年</th>
+<th>主な用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>空き家の種類・状態</td>
+<td>e-Stat「令和5年住宅・土地統計調査 表34-2」</td>
+<td style="text-align: right;">2023</td>
+<td>豊島区の用途、建て方、腐朽・破損状態</td>
+</tr>
+<tr class="even">
+<td>住宅総数・空き家数</td>
+<td>e-Stat「令和5年住宅・土地統計調査 表1-2-1」</td>
+<td style="text-align: right;">2023</td>
+<td>東京23区の空き家率算出</td>
+</tr>
+<tr class="odd">
+<td>男女・年齢別人口</td>
+<td>e-Stat「令和2年国勢調査 小地域集計 表3」</td>
+<td style="text-align: right;">2020</td>
+<td>人口、20～39歳人口、65歳以上人口</td>
+</tr>
+<tr class="even">
+<td>男女別・外国人人口</td>
+<td>e-Stat「令和2年国勢調査 小地域集計 表2」</td>
+<td style="text-align: right;">2020</td>
+<td>町別人口、外国人人口の補助分析</td>
+</tr>
+<tr class="odd">
+<td>人口・世帯数の推移</td>
+<td>豊島区「人口と世帯数の年推移」</td>
+<td style="text-align: right;">1988～2026</td>
+<td>人口・世帯数の長期推移</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="使用ファイル" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="使用ファイル"><span class="header-section-number">3.2</span> 使用ファイル</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ファイル名</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data/2023akiya.csv</code></td>
+<td>豊島区の空き家構造</td>
+</tr>
+<tr class="even">
+<td><code>data/2023東京23区住宅空家.csv</code></td>
+<td>全国市区町村の住宅総数・空き家数（分析時に23区を抽出）</td>
+</tr>
+<tr class="odd">
+<td><code>data/age.csv</code></td>
+<td>東京都の町丁・字別年齢人口</td>
+</tr>
+<tr class="even">
+<td><code>data/population.csv</code></td>
+<td>東京都の町丁・字別人口・外国人人口・世帯数</td>
+</tr>
+<tr class="odd">
+<td><code>data/2023人口.xlsx</code></td>
+<td>豊島区の人口・世帯数推移</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="データの分析単位" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="データの分析単位"><span class="header-section-number">3.3</span> データの分析単位</h2>
+<p>本研究では二つの分析単位を使用する。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>分析</th>
+<th>単位</th>
+<th>観測数・範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>豊島区の空き家構造分析</td>
+<td>豊島区全体</td>
+<td>2023年の用途・状態別集計</td>
+</tr>
+<tr class="even">
+<td>東京23区比較分析</td>
+<td>区</td>
+<td>23区、23件</td>
+</tr>
+<tr class="odd">
+<td>豊島区内の人口構造分析</td>
+<td>町・丁目</td>
+<td>令和2年国勢調査の町丁別データ</td>
+</tr>
+</tbody>
+</table>
+<p>空き家データは豊島区全体、人口データは町丁別であるため、町別の空き家数と人口の相関は算出していない。異なる粒度のデータを無理に結合せず、23区比較と町別需要分析の役割を分けた。</p>
+</section>
+<section id="前処理" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="前処理"><span class="header-section-number">3.4</span> 前処理</h2>
+<p>住宅・土地統計調査の表34-2には、空き家総数、一戸建て、木造、非木造、共同住宅など、総数と内訳が同じ表に含まれる。そのまま平均や合計を算出すると二重集計になるため、分析ごとに以下の基準行を抽出した。</p>
+<ul>
+<li>豊島区の空き家総数：腐朽・破損「総数」×建て方「総数」×構造「総数」</li>
+<li>住宅形態別：腐朽・破損「総数」×構造「総数」</li>
+<li>腐朽状態別：建て方「総数」×構造「総数」</li>
+<li>用途×腐朽状態：建て方「総数」×構造「総数」</li>
+</ul>
+<p>東京23区比較では、市区町村コード13101～13123を抽出した。住宅データと年齢人口データを市区町村コードで結合し、以下の指標を作成した。</p>
+<p><span class="math display">\[
+空き家率（\%）=\frac{空き家数（戸）}{住宅総数（戸）}\times100
+\]</span></p>
+<p><span class="math display">\[
+その他空き家率（\%）=\frac{その他空き家数（戸）}{住宅総数（戸）}\times100
+\]</span></p>
+<p><span class="math display">\[
+高齢者割合（\%）=\frac{65歳以上人口（人）}{総人口（人）}\times100
+\]</span></p>
+<p><span class="math display">\[
+若年層割合（\%）=\frac{20～39歳人口（人）}{総人口（人）}\times100
+\]</span></p>
+</section>
+<section id="豊島区の基礎データ" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="豊島区の基礎データ"><span class="header-section-number">3.5</span> 豊島区の基礎データ</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>指標</th>
+<th style="text-align: right;">値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>住宅総数</td>
+<td style="text-align: right;">213,800戸</td>
+</tr>
+<tr class="even">
+<td>空き家総数</td>
+<td style="text-align: right;">29,810戸</td>
+</tr>
+<tr class="odd">
+<td>空き家率</td>
+<td style="text-align: right;">13.94％</td>
+</tr>
+<tr class="even">
+<td>一戸建て空き家</td>
+<td style="text-align: right;">1,910戸</td>
+</tr>
+<tr class="odd">
+<td>共同住宅等空き家</td>
+<td style="text-align: right;">27,900戸</td>
+</tr>
+<tr class="even">
+<td>腐朽・破損あり</td>
+<td style="text-align: right;">3,370戸</td>
+</tr>
+<tr class="odd">
+<td>腐朽・破損なし</td>
+<td style="text-align: right;">26,440戸</td>
+</tr>
+<tr class="even">
+<td>賃貸用空き家</td>
+<td style="text-align: right;">26,150戸</td>
+</tr>
+<tr class="odd">
+<td>その他空き家</td>
+<td style="text-align: right;">1,830戸</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="東京23区の基本統計量" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="東京23区の基本統計量"><span class="header-section-number">3.6</span> 東京23区の基本統計量</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>変数</th>
+<th style="text-align: right;">件数</th>
+<th style="text-align: right;">平均</th>
+<th style="text-align: right;">標準偏差</th>
+<th style="text-align: right;">最小</th>
+<th style="text-align: right;">中央値</th>
+<th style="text-align: right;">最大</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>空き家率（％）</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">11.194</td>
+<td style="text-align: right;">1.306</td>
+<td style="text-align: right;">9.037</td>
+<td style="text-align: right;">11.049</td>
+<td style="text-align: right;">13.943</td>
+</tr>
+<tr class="even">
+<td>その他空き家率（％）</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">2.562</td>
+<td style="text-align: right;">1.608</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">2.127</td>
+<td style="text-align: right;">6.871</td>
+</tr>
+<tr class="odd">
+<td>高齢者割合（％）</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">20.228</td>
+<td style="text-align: right;">2.819</td>
+<td style="text-align: right;">14.590</td>
+<td style="text-align: right;">20.139</td>
+<td style="text-align: right;">24.695</td>
+</tr>
+<tr class="even">
+<td>若年層割合（％）</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">28.008</td>
+<td style="text-align: right;">2.489</td>
+<td style="text-align: right;">23.319</td>
+<td style="text-align: right;">27.900</td>
+<td style="text-align: right;">33.925</td>
+</tr>
+<tr class="odd">
+<td>人口規模（万人）</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">42.319</td>
+<td style="text-align: right;">22.790</td>
+<td style="text-align: right;">6.668</td>
+<td style="text-align: right;">34.939</td>
+<td style="text-align: right;">94.366</td>
+</tr>
+</tbody>
+</table>
+<p>東京23区の平均空き家率は11.19％である。豊島区は13.94％で、23区平均より2.75ポイント高い。</p>
+</section>
+<section id="データの制約" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="データの制約"><span class="header-section-number">3.7</span> データの制約</h2>
+<ul>
+<li>住宅データは2023年、人口データは2020年であり基準年が一致しない</li>
+<li>住宅・土地統計調査は標本調査に基づく推計値である</li>
+<li>町別の空き家数、家賃、築年数、駅距離、所有者意向は含まれない</li>
+<li>東京23区比較は23件であり、回帰モデルの説明変数を増やしすぎることはできない</li>
+</ul>
+</section>
+<section id="データ読み込みと分析データの作成" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="データ読み込みと分析データの作成"><span class="header-section-number">3.8</span> データ読み込みと分析データの作成</h2>
+<p>以下のコードで、Gitリポジトリの<code>data</code>フォルダに保存したデータを読み込み、東京23区の分析データを作成する。</p>
+<section id="統合データの確認" class="level3">
+<h3 class="anchored" data-anchor-id="統合データの確認">統合データの確認</h3>
+<div class="cell">
+<div id="tbl-ward-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ward-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;3.1: 東京23区の分析データ（先頭10区）
+</figcaption>
+<div aria-describedby="tbl-ward-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">区名</th>
+<th style="text-align: right;">住宅総数</th>
+<th style="text-align: right;">空き家数</th>
+<th style="text-align: right;">空き家率</th>
+<th style="text-align: right;">人口</th>
+<th style="text-align: right;">高齢者割合</th>
+<th style="text-align: right;">若年層割合</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">千代田区</td>
+<td style="text-align: right;">42210</td>
+<td style="text-align: right;">5300</td>
+<td style="text-align: right;">12.56</td>
+<td style="text-align: right;">66680</td>
+<td style="text-align: right;">16.27</td>
+<td style="text-align: right;">30.64</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">中央区</td>
+<td style="text-align: right;">106070</td>
+<td style="text-align: right;">11720</td>
+<td style="text-align: right;">11.05</td>
+<td style="text-align: right;">169179</td>
+<td style="text-align: right;">14.59</td>
+<td style="text-align: right;">29.63</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">港区</td>
+<td style="text-align: right;">177980</td>
+<td style="text-align: right;">24360</td>
+<td style="text-align: right;">13.69</td>
+<td style="text-align: right;">260486</td>
+<td style="text-align: right;">16.33</td>
+<td style="text-align: right;">26.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">新宿区</td>
+<td style="text-align: right;">261030</td>
+<td style="text-align: right;">29180</td>
+<td style="text-align: right;">11.18</td>
+<td style="text-align: right;">349385</td>
+<td style="text-align: right;">18.08</td>
+<td style="text-align: right;">30.03</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">文京区</td>
+<td style="text-align: right;">149710</td>
+<td style="text-align: right;">15670</td>
+<td style="text-align: right;">10.47</td>
+<td style="text-align: right;">240069</td>
+<td style="text-align: right;">17.50</td>
+<td style="text-align: right;">27.90</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">台東区</td>
+<td style="text-align: right;">147140</td>
+<td style="text-align: right;">15390</td>
+<td style="text-align: right;">10.46</td>
+<td style="text-align: right;">211444</td>
+<td style="text-align: right;">22.47</td>
+<td style="text-align: right;">29.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">墨田区</td>
+<td style="text-align: right;">174530</td>
+<td style="text-align: right;">20500</td>
+<td style="text-align: right;">11.75</td>
+<td style="text-align: right;">272085</td>
+<td style="text-align: right;">22.09</td>
+<td style="text-align: right;">30.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">江東区</td>
+<td style="text-align: right;">298230</td>
+<td style="text-align: right;">26950</td>
+<td style="text-align: right;">9.04</td>
+<td style="text-align: right;">524310</td>
+<td style="text-align: right;">20.98</td>
+<td style="text-align: right;">25.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">品川区</td>
+<td style="text-align: right;">264650</td>
+<td style="text-align: right;">26680</td>
+<td style="text-align: right;">10.08</td>
+<td style="text-align: right;">422488</td>
+<td style="text-align: right;">18.82</td>
+<td style="text-align: right;">28.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">目黒区</td>
+<td style="text-align: right;">170580</td>
+<td style="text-align: right;">18250</td>
+<td style="text-align: right;">10.70</td>
+<td style="text-align: right;">288088</td>
+<td style="text-align: right;">19.37</td>
+<td style="text-align: right;">29.38</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="基本統計量の再現" class="level3">
+<h3 class="anchored" data-anchor-id="基本統計量の再現">基本統計量の再現</h3>
+<div class="cell">
+<div id="tbl-summary-stats" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summary-stats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;3.2: 東京23区の基本統計量
+</figcaption>
+<div aria-describedby="tbl-summary-stats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">変数</th>
+<th style="text-align: right;">件数</th>
+<th style="text-align: right;">平均</th>
+<th style="text-align: right;">標準偏差</th>
+<th style="text-align: right;">最小</th>
+<th style="text-align: right;">中央値</th>
+<th style="text-align: right;">最大</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">その他空き家率</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">2.562</td>
+<td style="text-align: right;">1.608</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">2.127</td>
+<td style="text-align: right;">6.871</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">人口万人</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">42.319</td>
+<td style="text-align: right;">22.790</td>
+<td style="text-align: right;">6.668</td>
+<td style="text-align: right;">34.938</td>
+<td style="text-align: right;">94.366</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">空き家率</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">11.194</td>
+<td style="text-align: right;">1.306</td>
+<td style="text-align: right;">9.037</td>
+<td style="text-align: right;">11.049</td>
+<td style="text-align: right;">13.943</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">若年層割合</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">28.008</td>
+<td style="text-align: right;">2.489</td>
+<td style="text-align: right;">23.319</td>
+<td style="text-align: right;">27.900</td>
+<td style="text-align: right;">33.925</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">高齢者割合</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">20.228</td>
+<td style="text-align: right;">2.819</td>
+<td style="text-align: right;">14.590</td>
+<td style="text-align: right;">20.139</td>
+<td style="text-align: right;">24.695</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./01_研究概要.html" class="pagination-link" aria-label="研究概要">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">研究概要</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./03_分析手法.html" class="pagination-link" aria-label="分析手法">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">分析手法</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
