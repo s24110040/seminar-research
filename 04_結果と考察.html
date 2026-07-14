@@ -532,7 +532,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>東京23区の平均空き家率は11.19％であり、豊島区は平均より2.75ポイント高い。豊島区は23区で空き家率が最も高い一方、その他空き家率は0.86％で、23区平均2.56％を下回る。この結果も、豊島区の課題が放置住宅より賃貸空室にあることを示している。</p>
+<p>東京23区の平均空き家率は11.19％であり、豊島区は平均より2.75ポイント高い</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-ward-ranking" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -577,7 +577,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>人口規模が小さい区の平均空き家率は、人口規模が大きい区より1.35ポイント高かった。Welchのt検定では、<span class="math inline">\(t=2.816\)</span>、自由度19.40、<span class="math inline">\(p=0.011\)</span>となり、5％水準で有意差が認められた。ただし、人口規模が空き家率を直接変化させることを示すものではない。</p>
+<p>人口規模が小さい区の平均空き家率は、人口規模が大きい区より1.35ポイント高かった。Welchのt検定では、<span class="math inline">\(t=2.816\)</span>、自由度19.40、<span class="math inline">\(p=0.011\)</span>となり、5％水準で有意差が認められた。ただし、人口規模が空き家率を直接変化させることを示すものではない。 *東京23区の人口を小さい順に並べ、その中央値である約34万9千人を基準に2つのグループに分類。行政上の分類ではなく、グループ間の空き家率を比較するために、本研究で設定した相対的な区分である。</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -758,7 +758,7 @@ odds ratio
 </tr>
 </tbody>
 </table>
-<p>空き家率と人口規模には中程度の負の相関があり、人口規模が大きい区ほど空き家率が低い傾向がある。一方、20～39歳割合とは正の相関が認められた。若年層の多い都心部でも空き家率が高い場合があり、人口需要がそのまま空き家解消につながっていない可能性がある。</p>
+<p>空き家率と人口規模には中程度の負の相関があり、人口規模が大きい区ほど空き家率が低い傾向がある。一方、20～39歳割合とは正の相関が認められた。若年層の多い都心部でも空き家率が高い場合があり、人口需要がそのまま空き家解消につながっていない可能性がある。 *若年層：20～39歳,高齢者：65歳以上</p>
 <p>高齢者割合との相関は有意ではなかった。したがって、東京23区の空き家率や豊島区の高い空き家率を高齢化だけで説明することは難しい。</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -963,7 +963,7 @@ sample estimates:
 </tr>
 </tbody>
 </table>
-<p>高齢者割合を一定とした場合、人口が1万人多い区では空き家率が平均0.032ポイント低い傾向が示された。人口規模の係数は5％水準で有意であったが、高齢者割合は有意ではなかった。<span class="math inline">\(R^2\)</span>は0.260であり、説明力は限定的である。</p>
+<p>高齢者割合を一定とした場合、人口が1万人多い区では空き家率が平均0.032ポイント低い傾向が示された。人口規模の係数は5％水準で有意であったが、高齢者割合は有意ではなかった。<span class="math inline">\(R^2\)</span>は0.260であり、説明力は限定的である。 →東京23区の空き家率は、高齢化だけでは説明できないことが分かる。 若年層が多いにもかかわらず空き家率が高いため、住宅需要の不足ではなく、物件の条件や情報面でミスマッチが起きている可能性がある。</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -1059,7 +1059,7 @@ F-statistic: 3.507 on 2 and 20 DF,  p-value: 0.04949</code></pre>
 </section>
 <section id="ロジスティック回帰" class="level2" data-number="5.11">
 <h2 data-number="5.11" class="anchored" data-anchor-id="ロジスティック回帰"><span class="header-section-number">5.11</span> ロジスティック回帰</h2>
-<p>空き家率が中央値11.05％以上となる確率を推定した。</p>
+<p>空き家率が23区の中央値11.05％以上となる確率を推定した。</p>
 <p><span class="math display">\[
 \log\left(\frac{p}{1-p}\right)
 =-0.033+0.420\times 高齢者割合_z
@@ -1122,7 +1122,7 @@ F-statistic: 3.507 on 2 and 20 DF,  p-value: 0.04949</code></pre>
 </tr>
 </tbody>
 </table>
-<p>正解率は82.6％であった。ただし同じ23区で学習と評価を行っているため、未知地域への予測性能を保証するものではない。</p>
+<p>人口規模が1標準偏差、約22.79万人大きくなると、高空き家率のグループになるオッズは約85％低くなった。 正解率は82.6％であった。 →高齢者割合よりも人口規模の方が、高空き家率群になるかどうかと強く関連していた。ただし同じ23区で学習と評価を行っているため、未知地域への予測性能を保証するものではない。</p>
 <div class="cell">
 <div id="tbl-logistic-model" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
